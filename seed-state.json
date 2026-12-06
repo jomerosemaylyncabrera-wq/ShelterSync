@@ -1,0 +1,748 @@
+{
+  "users": [
+    {
+      "id": "u1",
+      "name": "Sarah Jenkins",
+      "email": "admin@sheltersync.ph",
+      "role": "admin",
+      "active": true,
+      "phone": "0917-100-0001"
+    },
+    {
+      "id": "u2",
+      "name": "Dr. Miguel Reyes",
+      "email": "vet@sheltersync.ph",
+      "role": "vet",
+      "active": true,
+      "phone": "0917-100-0002"
+    },
+    {
+      "id": "u4",
+      "name": "Carlo Mendoza",
+      "email": "staff@sheltersync.ph",
+      "role": "staff",
+      "active": true,
+      "phone": "0917-100-0004"
+    },
+    {
+      "id": "u3",
+      "name": "Ana Santos",
+      "email": "adopter@sheltersync.ph",
+      "role": "adopter",
+      "active": true,
+      "phone": "0918-777-6666"
+    }
+  ],
+  "pets": [
+    {
+      "markings": "Cream coat, dark collar mark",
+      "description": "Gentle and food-motivated. Walks well on a leash and likes children.",
+      "photo": "",
+      "ageMonths": 24,
+      "medicalCare": false,
+      "statusHistory": [
+        {
+          "from": "",
+          "to": "available",
+          "reason": "Recorded in ShelterSync",
+          "user": "Sarah Jenkins",
+          "at": "2026-09-02T08:00:00.000Z"
+        }
+      ],
+      "locationHistory": [
+        {
+          "location": "Kennel A",
+          "user": "Carlo Mendoza",
+          "at": "2026-09-02T08:00:00.000Z"
+        }
+      ],
+      "id": "p1",
+      "shelterId": "SS-2026-0001",
+      "name": "Buddy",
+      "species": "Dog",
+      "breed": "Golden Retriever",
+      "sex": "Male",
+      "age": "2 yrs",
+      "status": "available",
+      "intakeDate": "2026-09-02",
+      "intakeSource": "stray",
+      "location": "Kennel A"
+    },
+    {
+      "markings": "Cream points",
+      "description": "Chatty lap cat. Uses the litter box and is fine with other cats.",
+      "photo": "",
+      "ageMonths": 12,
+      "medicalCare": false,
+      "statusHistory": [
+        {
+          "from": "",
+          "to": "available",
+          "reason": "Recorded in ShelterSync",
+          "user": "Sarah Jenkins",
+          "at": "2026-09-18T08:00:00.000Z"
+        }
+      ],
+      "locationHistory": [
+        {
+          "location": "Cat room",
+          "user": "Carlo Mendoza",
+          "at": "2026-09-18T08:00:00.000Z"
+        }
+      ],
+      "id": "p2",
+      "shelterId": "SS-2026-0002",
+      "name": "Luna",
+      "species": "Cat",
+      "breed": "Siamese Mix",
+      "sex": "Female",
+      "age": "1 yr",
+      "status": "available",
+      "intakeDate": "2026-09-18",
+      "intakeSource": "stray",
+      "location": "Cat room"
+    },
+    {
+      "markings": "Black saddle",
+      "description": "Strong and loyal. Recovering from a leg injury. Best with an experienced owner once cleared.",
+      "photo": "",
+      "ageMonths": 36,
+      "medicalCare": true,
+      "statusHistory": [
+        {
+          "from": "",
+          "to": "in_shelter",
+          "reason": "Recorded in ShelterSync",
+          "user": "Sarah Jenkins",
+          "at": "2026-10-02T08:00:00.000Z"
+        }
+      ],
+      "locationHistory": [
+        {
+          "location": "Clinic kennel",
+          "user": "Carlo Mendoza",
+          "at": "2026-10-02T08:00:00.000Z"
+        }
+      ],
+      "id": "p3",
+      "shelterId": "SS-2026-0003",
+      "name": "Rocky",
+      "species": "Dog",
+      "breed": "German Shepherd",
+      "sex": "Male",
+      "age": "3 yrs",
+      "status": "in_shelter",
+      "intakeDate": "2026-10-02",
+      "intakeSource": "stray",
+      "location": "Clinic kennel"
+    },
+    {
+      "markings": "",
+      "description": "Calm and used to being handled. Needs a roomy hutch.",
+      "photo": "",
+      "ageMonths": 8,
+      "medicalCare": false,
+      "statusHistory": [
+        {
+          "from": "",
+          "to": "available",
+          "reason": "Recorded in ShelterSync",
+          "user": "Sarah Jenkins",
+          "at": "2026-10-01T08:00:00.000Z"
+        }
+      ],
+      "locationHistory": [
+        {
+          "location": "Small animal room",
+          "user": "Carlo Mendoza",
+          "at": "2026-10-01T08:00:00.000Z"
+        }
+      ],
+      "id": "p4",
+      "shelterId": "SS-2026-0004",
+      "name": "Mochi",
+      "species": "Rabbit",
+      "breed": "Holland Lop",
+      "sex": "Female",
+      "age": "8 mos",
+      "status": "available",
+      "intakeDate": "2026-10-01",
+      "intakeSource": "surrendered",
+      "location": "Small animal room"
+    },
+    {
+      "markings": "",
+      "description": "Bright and social. Whistles back when you whistle.",
+      "photo": "",
+      "ageMonths": 12,
+      "medicalCare": false,
+      "statusHistory": [
+        {
+          "from": "",
+          "to": "available",
+          "reason": "Recorded in ShelterSync",
+          "user": "Sarah Jenkins",
+          "at": "2026-10-09T08:00:00.000Z"
+        }
+      ],
+      "locationHistory": [
+        {
+          "location": "Aviary",
+          "user": "Carlo Mendoza",
+          "at": "2026-10-09T08:00:00.000Z"
+        }
+      ],
+      "id": "p5",
+      "shelterId": "SS-2026-0005",
+      "name": "Kiko",
+      "species": "Bird",
+      "breed": "Lovebird",
+      "sex": "Male",
+      "age": "1 yr",
+      "status": "available",
+      "intakeDate": "2026-10-09",
+      "intakeSource": "transferred",
+      "location": "Aviary"
+    },
+    {
+      "markings": "",
+      "description": "Active at night and easy to care for. Currently in a foster home and still adoptable.",
+      "photo": "",
+      "ageMonths": 5,
+      "medicalCare": false,
+      "statusHistory": [
+        {
+          "from": "",
+          "to": "available",
+          "reason": "Recorded in ShelterSync",
+          "user": "Sarah Jenkins",
+          "at": "2026-10-08T08:00:00.000Z"
+        }
+      ],
+      "locationHistory": [
+        {
+          "location": "Foster: Elena Cruz",
+          "user": "Carlo Mendoza",
+          "at": "2026-10-08T08:00:00.000Z"
+        }
+      ],
+      "id": "p6",
+      "shelterId": "SS-2026-0006",
+      "name": "Biscuit",
+      "species": "Hamster",
+      "breed": "Syrian",
+      "sex": "Female",
+      "age": "5 mos",
+      "status": "available",
+      "intakeDate": "2026-10-08",
+      "intakeSource": "stray",
+      "location": "Foster: Elena Cruz"
+    },
+    {
+      "markings": "",
+      "description": "Needs a large tank with a basking area. Treatment is still being monitored.",
+      "photo": "",
+      "ageMonths": 48,
+      "medicalCare": true,
+      "statusHistory": [
+        {
+          "from": "",
+          "to": "in_shelter",
+          "reason": "Recorded in ShelterSync",
+          "user": "Sarah Jenkins",
+          "at": "2026-10-11T08:00:00.000Z"
+        }
+      ],
+      "locationHistory": [
+        {
+          "location": "Reptile room",
+          "user": "Carlo Mendoza",
+          "at": "2026-10-11T08:00:00.000Z"
+        }
+      ],
+      "id": "p7",
+      "shelterId": "SS-2026-0007",
+      "name": "Shelly",
+      "species": "Turtle",
+      "breed": "Red-eared Slider",
+      "sex": "Female",
+      "age": "4 yrs",
+      "status": "in_shelter",
+      "intakeDate": "2026-10-11",
+      "intakeSource": "surrendered",
+      "location": "Reptile room"
+    },
+    {
+      "markings": "",
+      "description": "Shy at first, then very affectionate.",
+      "photo": "",
+      "ageMonths": 24,
+      "medicalCare": false,
+      "statusHistory": [
+        {
+          "from": "",
+          "to": "adopted",
+          "reason": "Adoption finalized",
+          "user": "Sarah Jenkins",
+          "at": "2026-09-12T09:00:00.000Z"
+        }
+      ],
+      "locationHistory": [
+        {
+          "location": "Released",
+          "user": "Carlo Mendoza",
+          "at": "2026-08-01T08:00:00.000Z"
+        }
+      ],
+      "id": "p8",
+      "shelterId": "SS-2026-0008",
+      "name": "Oliver",
+      "species": "Cat",
+      "breed": "Domestic Shorthair",
+      "sex": "Male",
+      "age": "2 yrs",
+      "status": "adopted",
+      "intakeDate": "2026-08-01",
+      "intakeSource": "stray",
+      "location": "Released"
+    },
+    {
+      "markings": "",
+      "description": "Smart and playful. Already house trained.",
+      "photo": "",
+      "ageMonths": 48,
+      "medicalCare": false,
+      "statusHistory": [
+        {
+          "from": "",
+          "to": "adopted",
+          "reason": "Adoption finalized",
+          "user": "Sarah Jenkins",
+          "at": "2026-11-02T09:00:00.000Z"
+        }
+      ],
+      "locationHistory": [
+        {
+          "location": "Released",
+          "user": "Carlo Mendoza",
+          "at": "2026-08-20T08:00:00.000Z"
+        }
+      ],
+      "id": "p9",
+      "shelterId": "SS-2026-0009",
+      "name": "Bella",
+      "species": "Dog",
+      "breed": "Aspin",
+      "sex": "Female",
+      "age": "4 yrs",
+      "status": "adopted",
+      "intakeDate": "2026-08-20",
+      "intakeSource": "stray",
+      "location": "Released"
+    },
+    {
+      "markings": "White chest",
+      "description": "Reserved for a meet-and-greet. Not on the public list while the hold is active.",
+      "photo": "",
+      "ageMonths": 18,
+      "medicalCare": false,
+      "statusHistory": [
+        {
+          "from": "",
+          "to": "on_hold",
+          "reason": "Reserved for meet-and-greet",
+          "user": "Carlo Mendoza",
+          "at": "2026-11-20T02:00:00.000Z"
+        }
+      ],
+      "locationHistory": [
+        {
+          "location": "Kennel C",
+          "user": "Carlo Mendoza",
+          "at": "2026-11-02T08:00:00.000Z"
+        }
+      ],
+      "id": "p10",
+      "shelterId": "SS-2026-0010",
+      "name": "Coco",
+      "species": "Dog",
+      "breed": "Aspin",
+      "sex": "Male",
+      "age": "1 yr",
+      "status": "on_hold",
+      "intakeDate": "2026-11-02",
+      "intakeSource": "stray",
+      "location": "Kennel C"
+    },
+    {
+      "markings": "Tan, no collar",
+      "description": "Arrived overnight. Intake assessment is not finished, so this dog is not listed for adoption.",
+      "photo": "",
+      "ageMonths": 4,
+      "medicalCare": false,
+      "statusHistory": [
+        {
+          "from": "",
+          "to": "new_intake",
+          "reason": "Recorded in ShelterSync",
+          "user": "Sarah Jenkins",
+          "at": "2026-11-22T08:00:00.000Z"
+        }
+      ],
+      "locationHistory": [
+        {
+          "location": "Intake hold",
+          "user": "Carlo Mendoza",
+          "at": "2026-11-22T08:00:00.000Z"
+        }
+      ],
+      "id": "p11",
+      "shelterId": "SS-2026-0011",
+      "name": "Unknown",
+      "species": "Dog",
+      "breed": "Unknown",
+      "sex": "Unknown",
+      "age": "About 4 mos",
+      "status": "new_intake",
+      "intakeDate": "2026-11-22",
+      "intakeSource": "stray",
+      "location": "Intake hold"
+    }
+  ],
+  "apps": [
+    {
+      "id": "a1",
+      "petId": "p2",
+      "userId": "u3",
+      "name": "Ana Santos",
+      "contact": "0918-777-6666",
+      "address": "Mandaue City",
+      "housing": "Apartment",
+      "otherPets": "None",
+      "reason": "I have a quiet home and have lived with cats before.",
+      "preferredVisit": "2026-12-01",
+      "date": "2026-11-05",
+      "status": "pending",
+      "decisionReason": "",
+      "checklist": {},
+      "appointment": null
+    },
+    {
+      "id": "a2",
+      "petId": "p10",
+      "userId": "",
+      "name": "Liza Navarro",
+      "contact": "0917-555-1212",
+      "address": "Talisay City",
+      "housing": "House",
+      "otherPets": "One adult dog",
+      "reason": "We have a fenced yard and someone home during the day.",
+      "preferredVisit": "2026-11-28",
+      "date": "2026-11-18",
+      "status": "approved",
+      "decisionReason": "Screening complete. Visit booked. This is not the final release.",
+      "checklist": {
+        "idok": true,
+        "home": true,
+        "household": true,
+        "follow": true,
+        "policy": true
+      },
+      "reviewedBy": "Carlo Mendoza",
+      "reviewedAt": "2026-11-20T02:00:00.000Z",
+      "appointment": {
+        "date": "2026-11-28",
+        "time": "10:00",
+        "staffId": "u4",
+        "staffName": "Carlo Mendoza",
+        "status": "scheduled",
+        "outcome": "",
+        "publicNote": "",
+        "staffNote": "Meet at the kennel office.",
+        "history": []
+      }
+    }
+  ],
+  "meds": [
+    {
+      "id": "j5wibi0g",
+      "petId": "p3",
+      "medicine": "Carprofen 50mg",
+      "dosage": "1 tablet daily, 14 days",
+      "urgency": "Normal",
+      "notes": "Requested for the leg injury already under treatment",
+      "by": "Dr. Miguel Reyes",
+      "date": "2026-10-12",
+      "status": "requested"
+    },
+    {
+      "id": "c3gual4q",
+      "petId": "p7",
+      "medicine": "Antifungal ointment",
+      "dosage": "Apply twice daily",
+      "urgency": "Urgent",
+      "notes": "For the shell lesion already under treatment",
+      "by": "Dr. Miguel Reyes",
+      "date": "2026-10-14",
+      "status": "requested"
+    }
+  ],
+  "records": [
+    {
+      "id": "lkqq0xjj",
+      "petId": "p1",
+      "visitType": "Vaccination",
+      "date": "2026-09-10",
+      "findings": "Bright, good weight, no wounds noted.",
+      "treatment": "Rabies vaccine given.",
+      "followUpDate": "",
+      "followUpStatus": "",
+      "followUpNotes": "",
+      "by": "Dr. Miguel Reyes",
+      "byId": "u2",
+      "history": []
+    },
+    {
+      "id": "q989kkn2",
+      "petId": "p1",
+      "visitType": "Checkup",
+      "date": "2026-10-01",
+      "findings": "Healthy on exam. Cleared to be listed when operations agrees.",
+      "treatment": "",
+      "followUpDate": "",
+      "followUpStatus": "",
+      "followUpNotes": "",
+      "by": "Dr. Miguel Reyes",
+      "byId": "u2",
+      "history": []
+    },
+    {
+      "id": "j1jsteau",
+      "petId": "p2",
+      "visitType": "Vaccination",
+      "date": "2026-09-20",
+      "findings": "Eating well.",
+      "treatment": "FVRCP dose 1.",
+      "followUpDate": "",
+      "followUpStatus": "",
+      "followUpNotes": "",
+      "by": "Dr. Miguel Reyes",
+      "byId": "u2",
+      "history": []
+    },
+    {
+      "id": "l7mmju8h",
+      "petId": "p3",
+      "visitType": "Treatment",
+      "date": "2026-10-12",
+      "findings": "Limping on the right hind leg. Resting in the clinic kennel.",
+      "treatment": "Pain relief and rest as directed by the veterinarian. This entry does not replace the written treatment order.",
+      "followUpDate": "2026-11-20",
+      "followUpStatus": "scheduled",
+      "followUpNotes": "",
+      "by": "Dr. Miguel Reyes",
+      "byId": "u2",
+      "history": []
+    },
+    {
+      "id": "jxug7ue1",
+      "petId": "p4",
+      "visitType": "Checkup",
+      "date": "2026-10-05",
+      "findings": "Teeth and ears look normal.",
+      "treatment": "",
+      "followUpDate": "",
+      "followUpStatus": "",
+      "followUpNotes": "",
+      "by": "Dr. Miguel Reyes",
+      "byId": "u2",
+      "history": []
+    },
+    {
+      "id": "tqyytqbx",
+      "petId": "p7",
+      "visitType": "Treatment",
+      "date": "2026-10-14",
+      "findings": "Shell lesion being monitored.",
+      "treatment": "Topical antifungal applied at the clinic.",
+      "followUpDate": "2026-12-06",
+      "followUpStatus": "scheduled",
+      "followUpNotes": "",
+      "by": "Dr. Miguel Reyes",
+      "byId": "u2",
+      "history": []
+    },
+    {
+      "id": "sk47y0ho",
+      "petId": "p8",
+      "visitType": "Vaccination",
+      "date": "2026-08-30",
+      "findings": "Exam before release.",
+      "treatment": "Rabies vaccine.",
+      "followUpDate": "",
+      "followUpStatus": "",
+      "followUpNotes": "",
+      "by": "Dr. Miguel Reyes",
+      "byId": "u2",
+      "history": []
+    },
+    {
+      "id": "2vsgq1bd",
+      "petId": "p9",
+      "visitType": "Vaccination",
+      "date": "2026-08-25",
+      "findings": "Exam before release.",
+      "treatment": "5-in-1 vaccine.",
+      "followUpDate": "",
+      "followUpStatus": "",
+      "followUpNotes": "",
+      "by": "Dr. Miguel Reyes",
+      "byId": "u2",
+      "history": []
+    }
+  ],
+  "surrenders": [
+    {
+      "id": "s1",
+      "partyName": "Pedro Ramos",
+      "contact": "0916-222-3030",
+      "email": "",
+      "address": "Lapu-Lapu City",
+      "animalName": "Brownie",
+      "species": "Dog",
+      "breed": "Aspin",
+      "sex": "Male",
+      "age": "5 yrs",
+      "reason": "Moving to a place that does not allow dogs.",
+      "details": "Friendly with people. Not neutered.",
+      "date": "2026-11-21",
+      "status": "inquiry",
+      "decisionReason": "",
+      "petId": "",
+      "reviewedBy": "",
+      "reviewedAt": ""
+    },
+    {
+      "id": "s2",
+      "partyName": "Rita Gomez",
+      "contact": "0918-444-7878",
+      "email": "",
+      "address": "Cebu City",
+      "animalName": "Mochi",
+      "species": "Rabbit",
+      "breed": "Holland Lop",
+      "sex": "Female",
+      "age": "8 mos",
+      "reason": "No longer able to house a rabbit.",
+      "details": "Comes with a hutch.",
+      "date": "2026-09-28",
+      "status": "accepted",
+      "decisionReason": "Space was available. Intake completed.",
+      "petId": "p4",
+      "reviewedBy": "Sarah Jenkins",
+      "reviewedAt": "2026-10-01T03:00:00.000Z"
+    },
+    {
+      "id": "s3",
+      "partyName": "Nenita Uy",
+      "contact": "0922-101-2020",
+      "email": "",
+      "address": "Consolacion",
+      "animalName": "Ming",
+      "species": "Cat",
+      "breed": "Domestic Shorthair",
+      "sex": "Female",
+      "age": "3 yrs",
+      "reason": "Litter of kittens and no room for the mother.",
+      "details": "Healthy appetite.",
+      "date": "2026-11-10",
+      "status": "waitlisted",
+      "decisionReason": "Cat room is full. Offered a waitlist.",
+      "petId": "",
+      "reviewedBy": "Carlo Mendoza",
+      "reviewedAt": "2026-11-12T03:00:00.000Z"
+    }
+  ],
+  "fosters": [
+    {
+      "id": "f1",
+      "petId": "p6",
+      "caregiver": "Elena Cruz",
+      "contact": "0917-303-4040",
+      "start": "2026-10-12",
+      "review": "2026-12-15",
+      "end": "",
+      "status": "active",
+      "notes": "Indoor cage. Adopter visits can be arranged through the shelter, not directly."
+    }
+  ],
+  "adoptions": [
+    {
+      "id": "d1",
+      "appId": "",
+      "petId": "p8",
+      "userId": "",
+      "applicantName": "Juan Dela Cruz",
+      "adopterName": "Juan Dela Cruz",
+      "contact": "0917-888-9999",
+      "releaseDate": "2026-09-12",
+      "agreementRef": "AGR-2026-014",
+      "by": "Sarah Jenkins",
+      "at": "2026-09-12T09:00:00.000Z",
+      "feedback": []
+    },
+    {
+      "id": "d2",
+      "appId": "",
+      "petId": "p9",
+      "userId": "",
+      "applicantName": "Mark Tan",
+      "adopterName": "Mark Tan",
+      "contact": "0922-333-4444",
+      "releaseDate": "2026-11-02",
+      "agreementRef": "AGR-2026-021",
+      "by": "Sarah Jenkins",
+      "at": "2026-11-02T09:00:00.000Z",
+      "feedback": [
+        {
+          "at": "2026-11-18T04:00:00.000Z",
+          "text": "Bella is settling in. Eating well and walking twice a day."
+        }
+      ]
+    }
+  ],
+  "audit": [
+    {
+      "id": "k035mvlw",
+      "at": "2026-11-22T01:10:00.000Z",
+      "userId": "u4",
+      "user": "Carlo Mendoza",
+      "action": "Register animal",
+      "entity": "Animal",
+      "entityId": "p11",
+      "detail": "SS-2026-0011 Unknown · New intake"
+    },
+    {
+      "id": "ucy0lmvv",
+      "at": "2026-11-20T02:05:00.000Z",
+      "userId": "u4",
+      "user": "Carlo Mendoza",
+      "action": "Schedule appointment",
+      "entity": "AdoptionAppointment",
+      "entityId": "a2",
+      "detail": "SS-2026-0010 2026-11-28 10:00"
+    },
+    {
+      "id": "woetj71n",
+      "at": "2026-10-12T06:00:00.000Z",
+      "userId": "u2",
+      "user": "Dr. Miguel Reyes",
+      "action": "Add medical record",
+      "entity": "MedicalRecord",
+      "entityId": "",
+      "detail": "SS-2026-0003 Treatment 2026-10-12"
+    }
+  ],
+  "seq": 11,
+  "ver": 2
+}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Sign in | ShelterSync</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/polish.css">
+  <link rel="stylesheet" href="css/workspace.css">
+</head>
+<body>
+  <header class="top" id="nav"></header>
+
+  <main class="auth">
+    <section class="aside">
+      <h2>Give a pet a home in Cebu</h2>
+      <p>One account for shelters, veterinarians and adopters.</p>
+      <ul class="perks">
+        <li>Browse adoptable pets with photos and approved vaccination dates</li>
+        <li>Apply online and choose a visit date</li>
+        <li>Track the status of every application</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Welcome back</h2>
+      <p class="muted sub">Sign in to continue to your dashboard.</p>
+      <form id="fIn" class="form">
+        <label>Email address
+          <input type="email" id="e1" required autocomplete="email" placeholder="you@example.com">
+        </label>
+        <label>Password
+          <div class="pw">
+            <input type="password" id="p1" required maxlength="128" autocomplete="current-password">
+            <button type="button" class="eye" data-for="p1" aria-label="Show password">Show</button>
+          </div>
+        </label>
+        <p class="err" id="err1" role="alert"></p>
+        <button class="btn">Sign in</button>
+      </form>
+      <p class="switch">New to ShelterSync? <a id="toUp" href="register.html">Create an account</a></p>
+    </section>
+  </main>
+
+  <script src="js/core.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

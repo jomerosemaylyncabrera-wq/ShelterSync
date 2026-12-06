@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123b45">
+  <title>ShelterSync | Adopt a pet in Cebu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/polish.css">
+  <link rel="stylesheet" href="css/workspace.css">
+</head>
+<body class="landing-page">
+  <header class="top" id="nav"></header>
+
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Every animal here has a name. Find the one waiting for yours.</h1>
+        <p>ShelterSync connects Cebu shelters, veterinarians and families. Browse animal profiles, see vaccination dates approved for sharing, and apply to adopt online.</p>
+        <div class="hero-actions"><a class="btn" href="#pets">Meet the animals</a><a class="btn ghost" href="#surrender">Ask about surrendering a pet</a></div>
+        <div class="stats" id="stats"></div>
+      </div>
+      <div class="category-browse">
+        <h2>Browse by species</h2>
+        <div class="chips" id="chips" aria-label="Browse by species"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="pets">
+    <div class="wrap">
+      <h2>Pets looking for a home</h2>
+      <p class="muted">Only pets that are available to adopt are shown here.</p>
+      <div id="grid"></div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <h2>How adoption works</h2>
+      <div class="steps">
+        <div><h3>Create an account</h3><p class="muted">Register as an adopter to send applications.</p></div>
+        <div><h3>Apply for a pet</h3><p class="muted">Tell us about your home and pick a visit date.</p></div>
+        <div><h3>Meet and decide</h3><p class="muted">Shelter staff review your application and confirm the visit.</p></div>
+        <div><h3>Take them home</h3><p class="muted">Once approved, the pet moves into your care and the shelter keeps the record.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block surrender-block" id="surrender">
+    <div class="wrap surrender-layout">
+      <div>
+        <span class="eyebrow">A careful first step</span>
+        <h2>Need help rehoming an animal?</h2>
+        <p class="muted">Send the shelter an inquiry with a few details. Staff will review the animal’s needs and current space, then contact you about next steps.</p>
+        <div class="note"><b>An inquiry is not an acceptance.</b><br>Submitting this form does not guarantee intake or immediate rescue. Please keep caring for the animal while the shelter reviews your request.</div>
+      </div>
+      <form id="surrenderForm" class="form surrender-form">
+        <div class="two"><label>Your name<input name="partyName" required autocomplete="name"></label><label>Mobile number<input name="contact" type="tel" required placeholder="0917-123-4567" autocomplete="tel"></label></div>
+        <div class="two"><label>Email (optional)<input name="email" type="email" autocomplete="email"></label><label>City or barangay<input name="address" autocomplete="address-level2"></label></div>
+        <div class="two"><label>Animal’s name<input name="animalName" placeholder="If known"></label><label>Species<select name="species" required><option value="">Choose species</option><option>Dog</option><option>Cat</option><option>Rabbit</option><option>Bird</option><option>Hamster</option><option>Guinea Pig</option><option>Turtle</option><option>Horse</option><option>Other</option></select></label></div>
+        <div class="two"><label>Breed, if known<input name="breed" placeholder="Unknown is okay"></label><label>Sex<select name="sex"><option>Unknown</option><option>Female</option><option>Male</option></select></label></div>
+        <label>Why are you asking for help?<textarea name="reason" rows="3" required maxlength="1000"></textarea></label>
+        <label>Anything else the shelter should know? <span class="muted">Optional</span><textarea name="details" rows="2" maxlength="1500"></textarea></label>
+        <label class="chk"><input id="surrenderAck" type="checkbox" required><span>I understand that this is an inquiry and that the shelter must review it before deciding.</span></label>
+        <p class="err" id="surrenderError" role="alert"></p>
+        <button class="btn" type="submit">Send surrender inquiry</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>ShelterSync · Web-based animal shelter management for Cebu · © 2026 ShelterSync</footer>
+
+  <script src="js/core.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

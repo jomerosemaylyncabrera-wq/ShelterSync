@@ -1,0 +1,127 @@
+.dash {
+    padding: 28px 0 50px
+}
+
+.dash h1 {
+    font-size: 1.9rem
+}
+
+.tabs {
+    display: flex;
+    gap: 6px;
+    border-bottom: 2px solid var(--line);
+    margin: 18px 0 22px;
+    overflow-x: auto
+}
+
+.tabs button {
+    background: none;
+    border: 0;
+    padding: 10px 16px;
+    font: 700 .95rem 'Figtree', sans-serif;
+    color: var(--muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    white-space: nowrap
+}
+
+.tabs button.on {
+    color: var(--deep);
+    border-color: var(--amber)
+}
+
+.stats-g {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 14px
+}
+
+.stat {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 16px
+}
+
+.stat b {
+    font: 700 2.1rem 'Fraunces', serif;
+    color: var(--deep);
+    display: block;
+    line-height: 1
+}
+
+.bar {
+    height: 14px;
+    background: #e3eef0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 8px 0
+}
+
+.bar i {
+    display: block;
+    height: 100%;
+    background: var(--ok)
+}
+
+.tw {
+    overflow-x: auto;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r)
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .92rem
+}
+
+th,
+td {
+    text-align: left;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top
+}
+
+th {
+    background: #eaf3f4;
+    color: var(--deep);
+    font-size: .85rem
+}
+
+tr:last-child td {
+    border: 0
+}
+
+td .btn {
+    margin: 2px 2px 2px 0
+}
+
+.bar-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    align-items: center
+}
+
+.bar-top input {
+    max-width: 300px
+}
+
+.vets {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px
+}
+
+.vc {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 16px
+}

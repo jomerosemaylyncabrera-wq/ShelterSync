@@ -1,0 +1,202 @@
+.auth {
+    width: calc(100% - 32px);
+    max-width: 960px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: 5fr 6fr;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(12, 59, 74, .18);
+    background: #fff
+}
+
+.aside {
+    background: linear-gradient(160deg, var(--deep), #145061);
+    color: #fff;
+    padding: 44px 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px
+}
+
+.aside h2 {
+    color: #fff;
+    font-size: 1.9rem
+}
+
+.aside p {
+    color: #cfe6ea;
+    margin: 0
+}
+
+.perks {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
+    display: grid;
+    gap: 12px
+}
+
+.perks li {
+    padding-left: 28px;
+    position: relative;
+    color: #e6f3f5
+}
+
+.perks li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--amber);
+    color: #2b1c00;
+    font-size: .75rem;
+    font-weight: 700;
+    display: grid;
+    place-items: center
+}
+
+.card {
+    padding: 40px 34px;
+    border: 0;
+    background: #fff
+}
+
+.card h2 {
+    font-size: 1.7rem
+}
+
+.sub {
+    margin: 0 0 18px
+}
+
+.seg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: var(--bg);
+    border-radius: 999px;
+    padding: 4px;
+    margin-bottom: 20px
+}
+
+.seg button {
+    border: 0;
+    background: none;
+    padding: 10px;
+    border-radius: 999px;
+    font: 700 .92rem 'Figtree', sans-serif;
+    cursor: pointer;
+    color: var(--muted)
+}
+
+.seg button.on {
+    background: var(--deep);
+    color: #fff
+}
+
+.pw {
+    position: relative
+}
+
+.pw input {
+    padding-right: 70px
+}
+
+.eye {
+    position: absolute;
+    right: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: 0;
+    color: var(--teal);
+    font: 700 .82rem 'Figtree', sans-serif;
+    cursor: pointer;
+    padding: 6px 10px
+}
+
+.meter {
+    height: 6px;
+    background: #e3eef0;
+    border-radius: 99px;
+    overflow: hidden
+}
+
+.meter i {
+    display: block;
+    height: 100%;
+    width: 0;
+    transition: width .25s, background .25s
+}
+
+.hint {
+    font-weight: 400;
+    font-size: .82rem;
+    color: var(--muted)
+}
+
+.form .chk {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-weight: 400;
+    font-size: .88rem
+}
+
+.chk input {
+    width: auto;
+    margin-top: 4px
+}
+
+.form .btn {
+    padding: 13px 20px;
+    margin-top: 4px
+}
+
+.err {
+    color: var(--bad);
+    font-weight: 600;
+    min-height: 1.3em;
+    margin: 0;
+    font-size: .9rem
+}
+
+.demo {
+    margin-top: 22px;
+    border-top: 1px dashed var(--line);
+    padding-top: 14px
+}
+
+.demo .row {
+    justify-content: flex-start
+}
+
+@media(max-width:760px) {
+    .auth {
+        grid-template-columns: 1fr;
+        margin: 20px auto
+    }
+
+    .aside {
+        display: none
+    }
+
+    .card {
+        padding: 28px 22px
+    }
+}
+
+.switch {
+    margin: 18px 0 0;
+    text-align: center;
+    font-size: .92rem;
+    color: var(--muted)
+}
+
+.switch a {
+    font-weight: 700
+}

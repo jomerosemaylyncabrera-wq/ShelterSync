@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Create account | ShelterSync</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/polish.css">
+  <link rel="stylesheet" href="css/workspace.css">
+</head>
+<body>
+  <header class="top" id="nav"></header>
+
+  <main class="auth">
+    <section class="aside">
+      <h2>Give a pet a home in Cebu</h2>
+      <p>One account for shelters, veterinarians and adopters.</p>
+      <ul class="perks">
+        <li>Browse adoptable pets with photos and approved vaccination dates</li>
+        <li>Apply online and choose a visit date</li>
+        <li>Track the status of every application</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Create your adopter account</h2>
+      <p class="muted sub">Register to apply for pets and track your applications.</p>
+      <form id="fUp" class="form">
+        <label>Full name
+          <input id="n2" required maxlength="100" autocomplete="name">
+        </label>
+        <label>Email address
+          <input type="email" id="e2" required maxlength="254" autocomplete="email">
+        </label>
+        <label>Mobile number
+          <input type="tel" id="ph2" required placeholder="09xx-xxx-xxxx" autocomplete="tel">
+        </label>
+        <label>Password
+          <div class="pw">
+            <input type="password" id="p2" minlength="8" maxlength="128" required autocomplete="new-password">
+            <button type="button" class="eye" data-for="p2" aria-label="Show password">Show</button>
+          </div>
+          <div class="meter" aria-hidden="true"><i id="mbar"></i></div>
+          <span class="hint" id="mtxt">Use at least 8 characters, one capital letter, and one number.</span>
+        </label>
+        <label>Confirm password
+          <input type="password" id="p3" maxlength="128" required autocomplete="new-password">
+        </label>
+        <label class="chk">
+          <input type="checkbox" id="terms" required>
+          <span>I agree to the terms of use and to be contacted about my adoption applications.</span>
+        </label>
+        <p class="err" id="err2" role="alert"></p>
+        <button class="btn">Create account</button>
+      </form>
+      <p class="switch">Already have an account? <a id="toIn" href="login.html">Sign in</a></p>
+    </section>
+  </main>
+
+  <script src="js/core.js"></script>
+  <script src="js/register.js"></script>
+</body>
+</html>
