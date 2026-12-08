@@ -131,7 +131,13 @@ window.addEventListener('ss:ready',()=>{
   }
   function renderAdoptions(){
     const rows=Adoptions.all().slice().sort((a,b)=>b.releaseDate.localeCompare(a.releaseDate));
-    $('#adoptions').innerHTML=`<div class="section-head"><div><h2>Adoption history</h2><p class="muted">Finalized releases remain attached to the animal and the approved application.</p></div><span class="badge adopted">${rows.length} recorded</span></div><div class="record-list">${rows.map(a=>`<article class="record-row"><div class="record-primary"><div><b>${esc(pet(a.petId).name)} → ${esc(a.adopterName)}</b><small class="sid">${esc(pet(a.petId).shelterId||'')}</small><small>${esc(a.contact)} · released ${esc(a.releaseDate)}</small></div></div><div class="record-summary"><span>Agreement ${esc(a.agreementRef||'—')}</span><span class="muted">Recorded by ${esc(a.by||'')}</span></div></article>`).join('')||'<p class="empty-panel">No finalized adoptions yet.</p>'}</div>`;
+    $('#adoptions').innerHTML=`<div class="section-head"><div><h2>Adoption history</h2><p class="muted">Finalized releases remain attached to the animal and the approved application. Private adopter updates appear on each record.</p></div><span class="badge adopted">${rows.length} recorded</span></div><div class="case-list">${rows.map(a=>{
+      const notes=[...(a.feedback||[])].slice().reverse();
+      return `<article class="case-card"><div class="row"><div><h3>${esc(pet(a.petId).name)} → ${esc(a.adopterName)}</h3><span class="muted">${esc(pet(a.petId).shelterId||'')} · ${esc(a.contact)} · released ${esc(a.releaseDate)}</span></div><span class="badge adopted">Adopted</span></div>
+        <div class="case-meta">Agreement ${esc(a.agreementRef||'—')} · Recorded by ${esc(a.by||'')}</div>
+        ${notes.length?`<details open><summary>Private updates from adopter (${notes.length})</summary><ul class="rec">${notes.map(note=>`<li>${esc(note.text)}<br><span class="muted">${esc(when(note.at))}</span></li>`).join('')}</ul></details>`:'<p class="muted">No private updates from the adopter yet.</p>'}
+      </article>`;
+    }).join('')||'<div class="empty-panel"><h3>No finalized adoptions yet</h3><p class="muted">Completed releases will appear here with agreement details and adopter updates.</p></div>'}</div>`;
   }
   function renderMedicine(){
     const rows=Meds.all().slice().reverse();
@@ -165,6 +171,7 @@ window.addEventListener('ss:ready',()=>{
     $('#activity').innerHTML=`<div class="section-head"><div><h2>Activity log</h2><p class="muted">Timestamped changes to animal, application, health and account records.</p></div><span class="muted">Showing ${Math.min(rows.length,500)} recent entries</span></div><div class="activity-list">${rows.map(a=>`<article class="activity-row"><span class="activity-dot"></span><div><b>${esc(a.action)}</b><span class="muted">${esc(a.user)} · ${esc(a.entity)} · ${esc(a.detail)}</span></div><time>${esc(when(a.at))}</time></article>`).join('')||'<p class="muted">No activity entries yet.</p>'}</div>`;
   }
   $('#adminApp').addEventListener('click',event=>{const button=event.target.closest('[data-t]');if(!button)return;setTimeout(()=>window.scrollTo({top:0,behavior:'smooth'}),0)});
+  window.addEventListener('ss:reloaded',()=>{try{renderAll()}catch{}});
   renderAll();
  } catch(error) {
    const app=$('#adminApp');

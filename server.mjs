@@ -257,21 +257,33 @@ function userFor(req) {
   return found && found.active ? found : null;
 }
 const publicPet = pet => ({ ...pet, medicalCare: false, statusHistory: undefined, locationHistory: undefined, location: undefined, intakeDate: undefined, intakeSource: undefined, photo: pet.photo || '' });
+const currentVer = () => {
+  const row = db.prepare(`SELECT value_json FROM app_state WHERE key='ver'`).get();
+  return row ? Number(parse(row.value_json)) || 0 : 0;
+};
+const bumpVer = () => {
+  const next = currentVer() + 1;
+  saveCollection('ver', next);
+  return next;
+};
 function stateFor(user) {
   const s = allData();
+  const ver = Number(s.ver) || 0;
   if (user?.role === 'admin') {
     delete s.notifications;
     s.records=s.records.map(r=>({id:r.id,petId:r.petId,visitType:r.visitType,date:r.date,followUpDate:r.followUpDate,followUpStatus:r.followUpStatus}));
+    s.ver = ver;
     return s;
   }
   if (user?.role === 'staff') {
     delete s.notifications;
     s.users = s.users.filter(u=>u.role==='admin'||u.role==='staff').map(u=>({id:u.id,name:u.name,role:u.role,active:u.active}));
     s.records = s.records.map(r=>({id:r.id,petId:r.petId,visitType:r.visitType,date:r.date,followUpDate:r.followUpDate,followUpStatus:r.followUpStatus}));
+    s.ver = ver;
     return s;
   }
   if (user?.role === 'vet') {
-    return { pets:s.pets, records:s.records, meds:s.meds.filter(m=>m.byId===user.id||m.by===user.name), users:s.users.filter(u=>u.id===user.id), seq:s.seq };
+    return { pets:s.pets, records:s.records, meds:s.meds.filter(m=>m.byId===user.id||m.by===user.name), users:s.users.filter(u=>u.id===user.id), seq:s.seq, ver };
   }
   const available = s.pets.filter(p=>p.status==='available').map(publicPet);
   if (user?.role === 'adopter') {
@@ -292,11 +304,12 @@ function stateFor(user) {
       users: s.users.filter(u => u.id === user.id),
       apps,
       adoptions,
-      notifications: s.notifications.filter(n => n.userId === user.id)
+      notifications: s.notifications.filter(n => n.userId === user.id),
+      ver
     };
   }
   const vaccination = s.records.filter(r=>r.visitType==='Vaccination'&&available.some(p=>p.id===r.petId)).map(r=>({id:r.id,petId:r.petId,visitType:r.visitType,date:r.date}));
-  return { pets:available, records:vaccination };
+  return { pets:available, records:vaccination, ver };
 }
 
 function auditFor(user, action, entity, entityId, detail) {
@@ -564,18 +577,33 @@ async function handle(req,res) {
       if(req.method==='PUT'&&url.pathname.startsWith('/api/data/')) {
         const key=decodeURIComponent(url.pathname.slice('/api/data/'.length));
         const payload=await body(req);
-        writeCollection(key,payload.value,user);
-        return send(res,200,{ok:true});
+        if(payload.baseVer!==undefined&&payload.baseVer!==null&&Number(payload.baseVer)!==currentVer()){
+          return send(res,409,{error:'Someone else saved first. Refresh and try again.',ver:currentVer()});
+        }
+        db.exec('BEGIN');
+        try{
+          writeCollection(key,payload.value,user,true);
+          const ver=bumpVer();
+          db.exec('COMMIT');
+          return send(res,200,{ok:true,ver});
+        }catch(error){db.exec('ROLLBACK');throw error}
       }
       if(req.method==='PUT'&&url.pathname==='/api/batch') {
         const payload=await body(req),changes=payload.changes;
         if(!Array.isArray(changes)||changes.length>20)return send(res,400,{error:'A save batch must contain between 1 and 20 changes.'});
+        if(payload.baseVer!==undefined&&payload.baseVer!==null&&Number(payload.baseVer)!==currentVer()){
+          return send(res,409,{error:'Someone else saved first. Refresh and try again.',ver:currentVer()});
+        }
         db.exec('BEGIN');
         try{
-          for(const change of changes)writeCollection(change.key,change.value,user,true);
+          for(const change of changes){
+            if(change.key==='ver')continue;
+            writeCollection(change.key,change.value,user,true);
+          }
+          const ver=bumpVer();
           db.exec('COMMIT');
+          return send(res,200,{ok:true,ver});
         }catch(error){db.exec('ROLLBACK');throw error}
-        return send(res,200,{ok:true});
       }
       return send(res,404,{error:'API route not found.'});
     } catch(error) {

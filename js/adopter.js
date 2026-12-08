@@ -48,6 +48,8 @@ window.addEventListener('ss:ready',()=>{
   function renderUpdates(){
     const records=Adoptions.all().filter(record=>record.userId===user.id);
     $('#adoptionUpdates').innerHTML=records.length?records.map(record=>`<article class="case-card"><div class="row"><div><h3>${esc(record.adopterName||user.name)} · ${esc(petNameFor(record.petId))}</h3><span class="muted">Released ${esc(record.releaseDate)}</span></div><span class="badge adopted">Adopted</span></div>
+      <div class="case-meta">Agreement reference: <b>${esc(record.agreementRef||'Not recorded')}</b></div>
+      <p class="muted">This reference matches the shelter’s adoption agreement. Keep it with your paperwork.</p>
       <form class="form update-form" data-adoption="${esc(record.id)}"><label>Private update for the shelter<textarea name="text" rows="3" maxlength="1200" placeholder="How is your pet settling in?" required></textarea></label><button class="btn sm" type="submit">Send update</button></form>
       ${(record.feedback||[]).length?`<details><summary>Earlier updates (${record.feedback.length})</summary><ul class="rec">${record.feedback.map(note=>`<li>${esc(note.text)}<br><span class="muted">${esc(when(note.at))}</span></li>`).join('')}</ul></details>`:''}</article>`).join(''):
       '<div class="empty-panel"><h3>No finalized adoptions linked to this account yet</h3><p class="muted">Once a shelter finalizes an adoption for your account, you can send private follow-up updates here.</p></div>';
@@ -74,6 +76,8 @@ window.addEventListener('ss:ready',()=>{
     if(existing){document.querySelector('[data-t="applications"]').click();toast('You already have an open application for this animal.');return}
     applicationForm({petId:id});
   });
+  const refresh=()=>{petGrid($('#petSearch'),{available:true});renderApplications();renderNotifications();renderUpdates()};
+  window.addEventListener('ss:reloaded',refresh);
   renderApplications();renderNotifications();renderUpdates();
   const apply=new URLSearchParams(location.search).get('apply');
   if(apply)applicationForm({petId:apply});

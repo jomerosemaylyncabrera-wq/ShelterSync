@@ -23,18 +23,28 @@ const DB={
     Object.keys(stateCache).forEach(k=>delete stateCache[k]);
     Object.entries(data||{}).forEach(([k,v])=>stateCache[k]=v);
     for(const k of ['users','pets','apps','meds','records','surrenders','fosters','adoptions','audit','notifications'])if(!Array.isArray(stateCache[k]))stateCache[k]=[];
+    if(typeof stateCache.ver!=='number')stateCache.ver=Number(stateCache.ver)||0;
     stateCache.session=user||null;
   },
   async flush(){
     saveQueue=saveQueue.catch(()=>{}).then(async()=>{
       if(!pendingWrites.size)return;
-      const changes=Array.from(pendingWrites,([key,value])=>({key,value}));pendingWrites.clear();
+      const changes=Array.from(pendingWrites,([key,value])=>({key,value}));
+      const baseVer=Number(stateCache.ver)||0;
+      pendingWrites.clear();
       try{
-        const response=await fetch('/api/batch',{method:'PUT',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({changes})});
+        const response=await fetch('/api/batch',{method:'PUT',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({changes,baseVer})});
         const result=await response.json().catch(()=>({}));
+        if(response.status===409){
+          try{const fresh=await fetch('/api/state',{credentials:'same-origin',cache:'no-store'});if(fresh.ok){const state=await fresh.json();DB.load(state.data,state.user);window.dispatchEvent(new Event('ss:reloaded'))}}catch{}
+          throw new Error(result.error||'Someone else saved first. Your screen was refreshed — please try again.');
+        }
         if(!response.ok)throw new Error(result.error||'Could not save changes.');
+        if(result.ver!=null)stateCache.ver=Number(result.ver)||stateCache.ver;
       }catch(error){
-        try{const response=await fetch('/api/state',{credentials:'same-origin',cache:'no-store'});if(response.ok){const state=await response.json();DB.load(state.data,state.user)}}catch{}
+        if(!String(error.message||'').includes('refreshed')){
+          try{const response=await fetch('/api/state',{credentials:'same-origin',cache:'no-store'});if(response.ok){const state=await response.json();DB.load(state.data,state.user);window.dispatchEvent(new Event('ss:reloaded'))}}catch{}
+        }
         throw error;
       }
     });

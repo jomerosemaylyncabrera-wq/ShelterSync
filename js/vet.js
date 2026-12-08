@@ -61,6 +61,8 @@ window.addEventListener('ss:ready',()=>{
     };
   }
   $('#petQuery').oninput=renderHealth;
-  renderHealth();renderFollowups();renderMedicine();
+  const refresh=()=>{renderHealth();renderFollowups();renderMedicine()};
+  window.addEventListener('ss:reloaded',refresh);
+  refresh();
   function petName(id){return (Pets.get(id)||{name:'Animal record'}).name}
 });
