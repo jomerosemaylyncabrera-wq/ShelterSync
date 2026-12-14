@@ -615,9 +615,9 @@ async function handle(req,res) {
   const target=resolve(ROOT,'.'+normalize(pathname));
   if(!target.startsWith(ROOT+sep)&&target!==ROOT) return send(res,403,{error:'Forbidden.'});
   const relative=target.slice(ROOT.length+1),staticPages=new Set(['index.html','login.html','register.html','admin.html','vet.html','adopter.html']);
-  if(!staticPages.has(relative)&&!relative.startsWith(`css${sep}`)&&!relative.startsWith(`js${sep}`))return send(res,404,{error:'Not found.'});
+  if(!staticPages.has(relative)&&!relative.startsWith(`css${sep}`)&&!relative.startsWith(`js${sep}`)&&!relative.startsWith(`assets${sep}`))return send(res,404,{error:'Not found.'});
   if(!existsSync(target)||!statSync(target).isFile()) return send(res,404,{error:'Not found.'});
-  const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.txt':'text/plain; charset=utf-8'};
+  const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.txt':'text/plain; charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp'};
   res.writeHead(200,{'Content-Type':types[extname(target)]||'application/octet-stream','Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin'});
   if(req.method==='HEAD') return res.end();
   createReadStream(target).pipe(res);

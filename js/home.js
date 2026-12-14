@@ -4,7 +4,18 @@ window.addEventListener('ss:ready',()=>{
   $('#stats').innerHTML=[[pets.length,'pets looking for a home'],[new Set(pets.map(p=>p.species)).size,'species represented']]
     .map(([count,label])=>`<div><b>${count}</b><small>${label}</small></div>`).join('');
   const featured=['Dog','Cat','Rabbit','Bird','Hamster','Turtle'];
-  $('#chips').innerHTML=featured.map(species=>`<button class="chip" type="button" data-s="${species}"><span>${ICON[species]}</span>${species}s</button>`).join('');
+  const speciesPhotos={
+    Dog:'/assets/pets/buddy.jpg',
+    Cat:'/assets/pets/luna.jpg',
+    Rabbit:'/assets/pets/mochi.jpg',
+    Bird:'/assets/pets/kiko.jpg',
+    Hamster:'/assets/pets/biscuit.jpg',
+    Turtle:'/assets/pets/turtle.jpg'
+  };
+  $('#chips').innerHTML=featured.map(species=>`<button class="chip" type="button" data-s="${species}">
+    <img src="${speciesPhotos[species]}" alt="${esc(species)} available for adoption">
+    <span>${species}s</span>
+  </button>`).join('');
   document.querySelectorAll('.chip').forEach(chip=>chip.addEventListener('click',()=>{grid.setSpecies(chip.dataset.s);location.hash='pets'}));
   const form=$('#surrenderForm');
   if(form)form.addEventListener('submit',async event=>{

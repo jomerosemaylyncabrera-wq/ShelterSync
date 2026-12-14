@@ -79,7 +79,7 @@ const badge=s=>`<span class="badge ${esc(s)}">${esc(LABEL[s]||s)}</span>`;
 const medBadge=p=>p&&p.medicalCare?'<span class="badge medical">Under medical care</span>':'';
 const petName=id=>{const p=Pets.get(id);return p?p.name:'(removed)';};
 const ageBand=p=>{const m=Number(p.ageMonths);if(p.ageMonths===''||p.ageMonths==null||!Number.isFinite(m))return '';if(m<12)return 'under1';if(m<48)return '1to3';if(m<96)return '4to7';return '8plus';};
-const safePhoto=p=>typeof p.photo==='string'&&p.photo.startsWith('data:image/')?p.photo:'';
+const safePhoto=p=>typeof p.photo==='string'&&(p.photo.startsWith('data:image/')||p.photo.startsWith('/assets/'))?p.photo:'';
 
 function actor(){
   const s=DB.get('session',null);if(!s)return null;

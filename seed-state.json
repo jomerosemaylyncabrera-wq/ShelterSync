@@ -37,7 +37,7 @@
     {
       "markings": "Cream coat, dark collar mark",
       "description": "Gentle and food-motivated. Walks well on a leash and likes children.",
-      "photo": "",
+      "photo": "/assets/pets/buddy.jpg",
       "ageMonths": 24,
       "medicalCare": false,
       "statusHistory": [
@@ -71,7 +71,7 @@
     {
       "markings": "Cream points",
       "description": "Chatty lap cat. Uses the litter box and is fine with other cats.",
-      "photo": "",
+      "photo": "/assets/pets/luna.jpg",
       "ageMonths": 12,
       "medicalCare": false,
       "statusHistory": [
@@ -139,7 +139,7 @@
     {
       "markings": "",
       "description": "Calm and used to being handled. Needs a roomy hutch.",
-      "photo": "",
+      "photo": "/assets/pets/mochi.jpg",
       "ageMonths": 8,
       "medicalCare": false,
       "statusHistory": [
@@ -173,7 +173,7 @@
     {
       "markings": "",
       "description": "Bright and social. Whistles back when you whistle.",
-      "photo": "",
+      "photo": "/assets/pets/kiko.jpg",
       "ageMonths": 12,
       "medicalCare": false,
       "statusHistory": [
@@ -207,7 +207,7 @@
     {
       "markings": "",
       "description": "Active at night and easy to care for. Currently in a foster home and still adoptable.",
-      "photo": "",
+      "photo": "/assets/pets/biscuit.jpg",
       "ageMonths": 5,
       "medicalCare": false,
       "statusHistory": [
